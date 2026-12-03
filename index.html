@@ -11,7 +11,7 @@
 <body>
 <header class="topbar">
   <div class="brand"><img class="brand-logo" src="assets/Logo_rs_r.png" alt="RS Motta"><div><strong>Gerador de OS</strong><small>Documentos profissionais em PDF</small></div></div>
-  <div class="top-actions"><button class="btn secondary" id="saveBtn">Salvar dados</button><button class="btn secondary theme-toggle" id="themeToggle" type="button" aria-label="Ativar modo escuro" title="Ativar modo escuro"><span aria-hidden="true">☾</span></button><button class="btn primary" id="pdfBtn">⬇ Gerar PDF</button></div>
+  <div class="top-actions"><button class="btn secondary" id="saveBtn">Salvar dados</button><button class="btn secondary theme-toggle" id="themeToggle" type="button" aria-label="Ativar modo escuro" title="Ativar modo escuro"><span aria-hidden="true">☾</span></button><button class="btn primary" id="pdfBtn">Imprimir / Salvar PDF</button></div>
 </header>
 <main class="layout">
   <section class="editor">
@@ -78,7 +78,7 @@
         <label>Termo de aceite<textarea id="aceite" rows="2">Declaro que os serviços descritos foram realizados/solicitados e estou ciente dos valores e condições informados nesta ordem de serviço.</textarea></label>
         <div class="grid two"><label>Nome do responsável pela empresa<input id="assinEmpresa" placeholder="Nome"></label><label>Nome do cliente / responsável<input id="assinCliente" placeholder="Nome"></label></div>
       </section>
-      <div class="bottom-actions"><button type="button" class="btn secondary" id="clearBtn">Limpar formulário</button><button type="button" class="btn primary" id="pdfBtn2">Gerar PDF da OS ↗</button></div>
+      <div class="bottom-actions"><button type="button" class="btn secondary" id="clearBtn">Limpar formulário</button><button type="button" class="btn primary" id="pdfBtn2">Imprimir / Salvar PDF</button></div>
     </form>
   </section>
   <aside class="preview">
@@ -92,10 +92,9 @@
       <div class="pdf-section"><h3>ACEITE</h3><p class="accept-text" id="pAceite"></p><div class="signatures"><div><span id="pAssEmpresa">Responsável técnico</span><small>Assinatura da empresa</small></div><div><span id="pAssCliente">Cliente</span><small>Assinatura do cliente</small></div></div></div>
       <footer class="pdf-footer"><span id="pFooter">Sua empresa • contato</span><span>Documento gerado digitalmente</span></footer>
     </article></div>
-    <p class="preview-note">O PDF será gerado em formato A4. Confira os dados antes de baixar.</p>
+    <p class="preview-note">A impressão usa formato A4. Escolha “Salvar como PDF” para baixar o documento.</p>
   </aside>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

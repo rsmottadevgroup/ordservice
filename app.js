@@ -41,21 +41,16 @@ function saveData(){const data={};fields.forEach(id=>data[id]=$(id).value);data.
 $('saveBtn').onclick=saveData;
 function loadData(){const raw=localStorage.getItem('geradorOSData');if(!raw)return;try{const d=JSON.parse(raw);fields.forEach(id=>{if(d[id]!==undefined)$(id).value=d[id]});logoData=d.logo||'';if(logoData)$('previewLogo').innerHTML=`<img src="${logoData}" alt="Logo">`;$('itemsBody').innerHTML='';(d.items||[]).forEach(x=>addItem(x.desc,x.qty,x.price));update()}catch(e){console.warn(e)}}
 $('clearBtn').onclick=()=>{if(!confirm('Limpar todos os campos e itens?'))return;$('osForm').reset();$('itemsBody').innerHTML='';logoData='';$('previewLogo').innerHTML='<img src="assets/Logo_rs_r.png" alt="Logo da empresa">';$('data').value=today.toISOString().slice(0,10);$('numero').value='OS-'+String(Date.now()).slice(-6);addItem();update()};
-async function generatePDF(){
+function generatePDF(){
  if(!$('osForm').reportValidity())return;
- update();const btns=[$('pdfBtn'),$('pdfBtn2')];btns.forEach(b=>{b.disabled=true;b.textContent='Gerando PDF...'});
+ update();
+ const originalTitle=document.title;
+ const restoreTitle=()=>{document.title=originalTitle};
+ document.title=(val('numero')||'ordem-servico').replace(/[^\w-]/g,'_');
+ window.addEventListener('afterprint',restoreTitle,{once:true});
  try{
-    const filename=`${(val('numero')||'ordem-servico').replace(/[^\w-]/g,'_')}.pdf`;
-    await window.html2pdf().set({
-     filename,
-     margin:0,
-     image:{type:'png',quality:1},
-     html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',logging:false},
-     jsPDF:{orientation:'portrait',unit:'mm',format:'a4'},
-     pagebreak:{mode:['css','legacy'],avoid:['.pdf-header','.pdf-meta','.pdf-detail','.pdf-table tr','.pdf-sums > div','.payline','.accept-text','.signatures','.pdf-footer']}
-    }).from($('previewPaper')).save();
- }catch(err){console.error(err);alert('Não foi possível gerar o PDF. Verifique sua conexão e tente novamente.');}
- finally{btns.forEach((b,i)=>{b.disabled=false;b.innerHTML=i===0?'⬇ Gerar PDF':'Gerar PDF da OS ↗'})}
+  window.print();
+ }catch(err){window.removeEventListener('afterprint',restoreTitle);restoreTitle();console.error(err);alert('Não foi possível abrir a impressão. Verifique as configurações do navegador e tente novamente.');}
 }
 $('pdfBtn').onclick=generatePDF;$('pdfBtn2').onclick=generatePDF;
 addItem();loadData();update();

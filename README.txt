@@ -9,7 +9,7 @@ Uma solução web leve, rápida e intuitiva para criação e emissão de Ordens 
 * **Execução 100% Local:** Funciona diretamente no navegador, sem necessidade de backend, banco de dados ou configurações complexas.
 * **Personalização da Marca:** Permite enviar o logotipo da sua empresa diretamente pelo formulário para estampar o documento.
 * **Salvamento Automático:** Armazena os dados preenchidos no navegador (`LocalStorage`), agilizando o preenchimento de futuras ordens.
-* **Exportação Instantânea em PDF:** Gera documentos prontos para impressão ou envio digital com apenas um clique.
+* **PDF vetorial em A4:** Usa a impressão do navegador para gerar texto nítido, com tamanho legível e quebras de página controladas.
 
 ---
 
@@ -19,7 +19,7 @@ Uma solução web leve, rápida e intuitiva para criação e emissão de Ordens 
 2. Abra o arquivo **`index.html`** em qualquer navegador moderno (Google Chrome, Microsoft Edge ou Mozilla Firefox).
 3. Preencha os campos com as informações da **empresa**, **cliente**, **descrição do serviço** e **valores**.
 4. *(Opcional)* Faça o upload da **logo da sua empresa** no campo indicado.
-5. Clique no botão **Gerar PDF** para baixar ou imprimir sua Ordem de Serviço.
+5. Clique em **Imprimir / Salvar PDF** e escolha **Salvar como PDF** no diálogo de impressão do navegador.
 
 ---
 
@@ -34,7 +34,7 @@ Uma solução web leve, rápida e intuitiva para criação e emissão de Ordens 
 
 ## ⚠️ Observações Importantes
 
-* **Conexão com a Internet:** Embora a aplicação rode localmente, a exportação em PDF utiliza a biblioteca `html2pdf.js` via CDN. É necessário estar conectado à internet para que o download da biblioteca funcione.
+* **Impressão em PDF:** A geração usa a função de impressão do navegador. Escolha papel A4 e destino **Salvar como PDF** para baixar o documento com qualidade vetorial.
 * **Privacidade e Armazenamento:** Todos os dados salvos ficam armazenados exclusivamente no navegador e no dispositivo onde foram preenchidos. Nenhuma informação é enviada para servidores externos.
 * **Personalização de Assets:** Caso deseje alterar a logo padrão de forma definitiva, basta substituir os arquivos dentro da pasta `assets/`.
 
